@@ -1,0 +1,413 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --soil-dark:#2C1A0E;--soil-mid:#5C3A1E;--soil-warm:#8B5E3C;
+  --leaf:#3B6D11;--leaf-light:#639922;--leaf-pale:#EAF3DE;
+  --amber:#BA7517;--amber-light:#FAC775;--amber-pale:#FAEEDA;
+  --cream:#FAF7F2;--card-bg:#FFFFFF;--text-main:#1A1008;--text-muted:#6B5744;
+  --border:#D8C9B9;--shadow:0 2px 16px rgba(44,26,14,0.08);--radius:16px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-main);min-height:100vh}
+
+nav{background:rgba(28,16,7,0.92);backdrop-filter:blur(12px);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:66px;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.06)}
+.logo{font-family:'DM Serif Display',serif;font-size:1.45rem;color:var(--amber-light);display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;background:var(--leaf);border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;font-size:17px}
+.nav-links{display:flex;gap:1.6rem}
+.nav-links a{color:#C4A882;text-decoration:none;font-size:0.88rem;font-weight:400;letter-spacing:0.02em;transition:color 0.2s}
+.nav-links a:hover{color:var(--amber-light)}
+.nav-btn{background:var(--leaf);color:#fff;border:none;padding:8px 22px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;cursor:pointer;transition:background 0.2s}
+.nav-btn:hover{background:var(--leaf-light)}
+
+/* HERO with Unsplash image */
+.hero{
+  position:relative;min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:5rem 2rem 4rem;text-align:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=80&fit=crop');
+  background-size:cover;background-position:center 40%;
+  transform:scale(1.04);transition:transform 8s ease;
+}
+.hero-bg.loaded{transform:scale(1)}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(28,14,5,0.82) 0%,rgba(58,32,12,0.70) 50%,rgba(20,50,10,0.65) 100%);
+}
+.hero-content{position:relative;z-index:2}
+.hero-tag{display:inline-block;background:rgba(99,153,34,0.22);color:#A8D45A;border:1px solid rgba(99,153,34,0.45);padding:5px 18px;border-radius:50px;font-size:0.76rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.6rem}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.4rem,5vw,4rem);color:#FAF7F2;line-height:1.08;margin-bottom:1.2rem;max-width:720px;margin-left:auto;margin-right:auto;text-shadow:0 2px 24px rgba(0,0,0,0.4)}
+.hero h1 span{color:var(--amber-light)}
+.hero p{color:#D4B896;font-size:1.05rem;font-weight:300;max-width:520px;margin:0 auto 2.6rem;line-height:1.75}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--leaf);color:#fff;border:none;padding:14px 34px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;transition:all 0.2s}
+.btn-primary:hover{background:var(--leaf-light);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--amber-light);border:1.5px solid rgba(250,199,117,0.45);padding:14px 34px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:400;cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{border-color:var(--amber-light);background:rgba(250,199,117,0.09)}
+
+/* SCROLL BADGE floating on hero */
+.hero-badge{
+  position:absolute;bottom:24px;right:32px;z-index:2;
+  background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:12px;padding:10px 16px;text-align:left;
+}
+.hero-badge-label{font-size:0.7rem;color:rgba(255,255,255,0.55);letter-spacing:0.06em;text-transform:uppercase}
+.hero-badge-val{font-family:'DM Serif Display',serif;font-size:1.3rem;color:#A8D45A}
+.hero-badge-sub{font-size:0.72rem;color:rgba(255,255,255,0.5);margin-top:1px}
+
+/* STATS STRIP */
+.stats-strip{background:var(--soil-dark);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,0.05)}
+.stat-item{padding:1.2rem 1.5rem;text-align:center;border-right:1px solid rgba(255,255,255,0.05)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'DM Serif Display',serif;font-size:1.9rem;color:var(--amber-light)}
+.stat-label{font-size:0.76rem;color:#7A6050;font-weight:400;margin-top:3px}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:3.5rem 1.5rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--soil-dark);margin-bottom:0.4rem}
+.section-sub{color:var(--text-muted);font-size:0.92rem;margin-bottom:2rem}
+
+/* UPLOAD */
+.upload-section{background:var(--card-bg);border:1.5px dashed var(--border);border-radius:var(--radius);padding:2.8rem 2rem;text-align:center;margin-bottom:2rem;cursor:pointer;transition:border-color 0.2s,background 0.2s}
+.upload-section:hover{border-color:var(--leaf-light);background:var(--leaf-pale)}
+.upload-icon{font-size:2.4rem;margin-bottom:0.8rem}
+.upload-title{font-size:1.05rem;font-weight:500;color:var(--soil-dark)}
+.upload-sub{font-size:0.83rem;color:var(--text-muted);margin-top:5px}
+.upload-btn{display:inline-block;background:var(--leaf-pale);color:var(--leaf);border:1px solid #C0DD97;padding:8px 22px;border-radius:8px;font-size:0.84rem;font-weight:500;margin-top:1.1rem;cursor:pointer;transition:background 0.2s}
+.upload-btn:hover{background:#C0DD97}
+
+/* INPUT GRID */
+.input-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem;margin-bottom:2rem}
+.input-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.4rem;box-shadow:var(--shadow)}
+.input-label{font-size:0.76rem;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.input-card input,.input-card select{width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:0.95rem;color:var(--text-main);background:var(--cream);outline:none;transition:border-color 0.2s}
+.input-card input:focus,.input-card select:focus{border-color:var(--leaf)}
+.unit{font-size:0.76rem;color:var(--text-muted);margin-top:5px}
+
+.analyze-row{display:flex;justify-content:center;margin:1.5rem 0 3rem}
+.btn-analyze{background:var(--soil-dark);color:var(--amber-light);border:none;padding:16px 52px;border-radius:12px;font-family:'DM Serif Display',serif;font-size:1.2rem;cursor:pointer;letter-spacing:0.02em;transition:all 0.2s;display:flex;align-items:center;gap:12px}
+.btn-analyze:hover{background:var(--soil-mid);transform:translateY(-2px);box-shadow:0 8px 24px rgba(44,26,14,0.22)}
+
+/* RESULTS */
+.results-section{display:none}
+.results-section.visible{display:block;animation:fadeUp 0.5s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.result-header{background:var(--soil-dark);border-radius:var(--radius) var(--radius) 0 0;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.result-header h2{font-family:'DM Serif Display',serif;font-size:1.4rem;color:#FAF7F2}
+.fertility-badge{padding:6px 20px;border-radius:50px;font-size:0.88rem;font-weight:600;letter-spacing:0.04em}
+.badge-high{background:var(--leaf-pale);color:var(--leaf);border:1px solid #C0DD97}
+.badge-med{background:var(--amber-pale);color:var(--amber);border:1px solid #FAC775}
+.badge-low{background:#FCEBEB;color:#A32D2D;border:1px solid #F7C1C1}
+.results-body{background:var(--card-bg);border:1px solid var(--border);border-radius:0 0 var(--radius) var(--radius);padding:2rem;margin-bottom:2rem;box-shadow:var(--shadow)}
+.nutrient-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2rem}
+.nutrient-bar-card{background:var(--cream);border-radius:12px;padding:1.1rem 1.3rem;border:1px solid var(--border)}
+.nutrient-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.nutrient-name{font-size:0.84rem;font-weight:500;color:var(--soil-dark)}
+.nutrient-val{font-size:0.84rem;font-weight:600;color:var(--text-muted)}
+.bar-track{background:#EDE5DC;border-radius:4px;height:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+.bar-fill.good{background:var(--leaf-light)}.bar-fill.warn{background:var(--amber)}.bar-fill.bad{background:#E24B4A}
+.nutrient-status{font-size:0.71rem;color:var(--text-muted);margin-top:5px}
+.score-row{display:flex;align-items:center;gap:2rem;margin-bottom:2rem;flex-wrap:wrap}
+.score-circle{flex-shrink:0;width:120px;height:120px;border-radius:50%;border:6px solid var(--leaf);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--leaf-pale)}
+.score-number{font-family:'DM Serif Display',serif;font-size:2.3rem;color:var(--leaf);line-height:1}
+.score-label{font-size:0.68rem;color:var(--leaf);font-weight:500;text-transform:uppercase;letter-spacing:0.06em}
+.score-desc h3{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--soil-dark);margin-bottom:6px}
+.score-desc p{font-size:0.88rem;color:var(--text-muted);line-height:1.65}
+.reco-title{font-weight:500;font-size:1rem;color:var(--soil-dark);margin-bottom:1rem}
+.reco-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.reco-item{display:flex;align-items:flex-start;gap:10px;background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:0.87rem;color:var(--text-muted);line-height:1.55}
+.reco-dot{width:20px;height:20px;border-radius:50%;background:var(--leaf-pale);color:var(--leaf);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;margin-top:1px}
+
+/* HOW */
+.how-section{margin-top:3.5rem}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:1.5rem}
+.how-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+.how-num{font-family:'DM Serif Display',serif;font-size:3rem;color:#EDE5DC;line-height:1;margin-bottom:0.5rem}
+.how-card h4{font-size:1rem;font-weight:500;color:var(--soil-dark);margin-bottom:6px}
+.how-card p{font-size:0.84rem;color:var(--text-muted);line-height:1.65}
+
+/* LOADER */
+.loader{display:none;text-align:center;padding:2.5rem}
+.loader.visible{display:block}
+.loader-spinner{width:40px;height:40px;border:3px solid #EDE5DC;border-top-color:var(--leaf);border-radius:50%;margin:0 auto 1rem;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+footer{background:var(--soil-dark);color:#7A6050;text-align:center;padding:1.6rem;font-size:0.8rem;margin-top:4rem}
+footer span{color:var(--amber-light)}
+</style>
+
+<h2 class="sr-only" style="position:absolute;left:-9999px">SoilSense – Soil Fertility Detector Web App</h2>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🌱</div>
+    SoilSense
+  </div>
+  <div class="nav-links">
+    <a href="#">Dashboard</a>
+    <a href="#">History</a>
+    <a href="#">Reports</a>
+    <a href="#">About</a>
+  </div>
+  <button class="nav-btn" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">+ New Test</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🛰 AI-Powered Soil Analysis</div>
+    <h1>Know your soil,<br><span>grow better crops</span></h1>
+    <p>Upload sensor data or enter readings manually. Our AI analyzes nutrient levels, pH, and moisture to give you precise fertility scores and actionable crop recommendations.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Start Analysis</button>
+      <button class="btn-outline" onclick="loadDemo()">View Demo ↗</button>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="hero-badge-label">Avg. Fertility Score</div>
+    <div class="hero-badge-val">74 / 100</div>
+    <div class="hero-badge-sub">Across 12,400+ tests</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item"><div class="stat-num">12K+</div><div class="stat-label">Tests Completed</div></div>
+  <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Accuracy Rate</div></div>
+  <div class="stat-item"><div class="stat-num">4.2s</div><div class="stat-label">Avg. Analysis Time</div></div>
+  <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">Nutrients Tracked</div></div>
+</div>
+
+<!-- TOOL -->
+<div class="main" id="tool">
+  <h2 class="section-title">Analyze Your Soil</h2>
+  <p class="section-sub">Enter sensor readings or upload a CSV data file from your field sensor device.</p>
+
+  <div class="upload-section" onclick="document.getElementById('fileInput').click()">
+    <div class="upload-icon">📁</div>
+    <div class="upload-title">Drop sensor data file here</div>
+    <div class="upload-sub">Supports CSV, JSON, or Excel from compatible soil sensor devices</div>
+    <div class="upload-btn">Browse File</div>
+    <input type="file" id="fileInput" accept=".csv,.json,.xlsx" style="display:none" onchange="handleFile(this)"/>
+  </div>
+
+  <p style="text-align:center;color:var(--text-muted);font-size:0.84rem;margin:-1rem 0 1.5rem">— or enter values manually below —</p>
+
+  <div class="input-grid">
+    <div class="input-card">
+      <div class="input-label"><span class="dot" style="background:#E24B4A"></span> pH Level</div>
+      <input type="number" id="inp-ph" placeholder="e.g. 6.5" min="0" max="14" step="0.1"/>
+      <div class="unit">Scale 0–14</div>
+    </div>
+    <div class="input-card">
+      <div class="input-label"><span class="dot" style="background:#3B6D11"></span> Nitrogen (N)</div>
+      <input type="number" id="inp-n" placeholder="e.g. 140" min="0"/>
+      <div class="unit">mg/kg</div>
+    </div>
+    <div class="input-card">
+      <div class="input-label"><span class="dot" style="background:#BA7517"></span> Phosphorus (P)</div>
+      <input type="number" id="inp-p" placeholder="e.g. 30" min="0"/>
+      <div class="unit">mg/kg</div>
+    </div>
+    <div class="input-card">
+      <div class="input-label"><span class="dot" style="background:#185FA5"></span> Potassium (K)</div>
+      <input type="number" id="inp-k" placeholder="e.g. 200" min="0"/>
+      <div class="unit">mg/kg</div>
+    </div>
+    <div class="input-card">
+      <div class="input-label"><span class="dot" style="background:#5DCAA5"></span> Moisture</div>
+      <input type="number" id="inp-moist" placeholder="e.g. 38" min="0" max="100"/>
+      <div class="unit">% volumetric</div>
+    </div>
+    <div class="input-card">
+      <div class="input-label"><span class="dot" style="background:#888780"></span> Organic Matter</div>
+      <input type="number" id="inp-om" placeholder="e.g. 3.2" min="0" step="0.1"/>
+      <div class="unit">%</div>
+    </div>
+    <div class="input-card">
+      <div class="input-label"><span class="dot" style="background:#D85A30"></span> Electrical Conductivity</div>
+      <input type="number" id="inp-ec" placeholder="e.g. 1.4" min="0" step="0.1"/>
+      <div class="unit">dS/m</div>
+    </div>
+    <div class="input-card">
+      <div class="input-label"><span class="dot" style="background:#7F77DD"></span> Soil Type</div>
+      <select id="inp-type">
+        <option value="">Select type</option>
+        <option>Sandy</option><option>Loamy</option><option>Clay</option>
+        <option>Silty</option><option>Peaty</option><option>Chalky</option>
+      </select>
+      <div class="unit">&nbsp;</div>
+    </div>
+  </div>
+
+  <div class="analyze-row">
+    <button class="btn-analyze" id="analyzeBtn" onclick="runAnalysis()">
+      <span>🔬</span> Analyze Soil Fertility
+    </button>
+  </div>
+
+  <div class="loader" id="loader">
+    <div class="loader-spinner"></div>
+    <p style="color:var(--text-muted);font-size:0.9rem">Running fertility analysis…</p>
+  </div>
+
+  <div class="results-section" id="results">
+    <div class="result-header">
+      <h2>Analysis Results</h2>
+      <span class="fertility-badge badge-high" id="fertilityBadge">HIGH FERTILITY</span>
+    </div>
+    <div class="results-body">
+      <div class="score-row">
+        <div class="score-circle" id="scoreCircle">
+          <div class="score-number" id="scoreNum">82</div>
+          <div class="score-label" id="scoreLbl">Score</div>
+        </div>
+        <div class="score-desc">
+          <h3 id="scoreTitle">Excellent Fertility</h3>
+          <p id="scoreDesc">Your soil shows strong nutrient availability and a well-balanced pH. Conditions are favorable for most crops.</p>
+        </div>
+      </div>
+      <div class="nutrient-grid" id="nutrientGrid"></div>
+      <div class="reco-title">Recommendations</div>
+      <ul class="reco-list" id="recoList"></ul>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-section">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Three simple steps to understand your soil's health.</p>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">01</div><h4>Input Data</h4><p>Enter readings manually from any sensor or upload a CSV/JSON file directly from your device.</p></div>
+      <div class="how-card"><div class="how-num">02</div><h4>AI Analysis</h4><p>Our model evaluates nutrient ratios, pH balance, moisture, and electrical conductivity together.</p></div>
+      <div class="how-card"><div class="how-num">03</div><h4>Get Insights</h4><p>Receive a fertility score, nutrient breakdown, and specific crop and amendment recommendations.</p></div>
+      <div class="how-card"><div class="how-num">04</div><h4>Track Over Time</h4><p>Save results to your history and monitor soil health trends across seasons and fields.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>SoilSense Prototype — <span>Soil Fertility Detector</span> &nbsp;|&nbsp; Built for Agricultural Intelligence</footer>
+
+<script>
+// Hero background — warm golden wheat field from Unsplash
+(function(){
+  const bg = document.getElementById('heroBg');
+  const img = new Image();
+  // Warm sunset wheat/crop field — perfectly matches earthy brown/amber theme
+  img.src = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=80&fit=crop&crop=center';
+  img.onload = function(){
+    bg.style.backgroundImage = "url('" + img.src + "')";
+    bg.style.backgroundSize = 'cover';
+    bg.style.backgroundPosition = 'center 40%';
+    setTimeout(()=> bg.classList.add('loaded'), 50);
+  };
+  img.onerror = function(){
+    // fallback gradient if image blocked
+    bg.style.background = 'linear-gradient(135deg,#2C1A0E 0%,#5C3A1E 60%,#3B5C1E 100%)';
+  };
+})();
+
+function handleFile(input){
+  if(input.files[0]) document.querySelector('.upload-title').textContent = '✓ ' + input.files[0].name + ' ready';
+}
+
+function loadDemo(){
+  document.getElementById('inp-ph').value=6.5;
+  document.getElementById('inp-n').value=148;
+  document.getElementById('inp-p').value=22;
+  document.getElementById('inp-k').value=210;
+  document.getElementById('inp-moist').value=36;
+  document.getElementById('inp-om').value=3.8;
+  document.getElementById('inp-ec').value=1.3;
+  document.getElementById('inp-type').value='Loamy';
+  document.getElementById('tool').scrollIntoView({behavior:'smooth'});
+}
+
+function runAnalysis(){
+  const btn=document.getElementById('analyzeBtn');
+  const loader=document.getElementById('loader');
+  const results=document.getElementById('results');
+  btn.style.opacity='0.6'; btn.style.cursor='wait';
+  btn.innerHTML='<span>⏳</span> Analyzing…';
+  loader.classList.add('visible');
+  results.classList.remove('visible');
+
+  setTimeout(()=>{
+    const ph=parseFloat(document.getElementById('inp-ph').value)||6.5;
+    const n=parseFloat(document.getElementById('inp-n').value)||140;
+    const p=parseFloat(document.getElementById('inp-p').value)||30;
+    const k=parseFloat(document.getElementById('inp-k').value)||200;
+    const m=parseFloat(document.getElementById('inp-moist').value)||40;
+    const om=parseFloat(document.getElementById('inp-om').value)||3.0;
+    const ec=parseFloat(document.getElementById('inp-ec').value)||1.2;
+
+    const phS=ph>=6&&ph<=7?100:ph>=5.5&&ph<=7.5?70:40;
+    const nS=Math.min(100,(n/200)*100);
+    const pS=Math.min(100,(p/50)*100);
+    const kS=Math.min(100,(k/280)*100);
+    const mS=m>=25&&m<=55?100:m>=15&&m<=65?65:35;
+    const omS=Math.min(100,(om/5)*100);
+    const ecS=ec>=0.5&&ec<=2.5?100:ec<0.5?50:60;
+    const total=Math.round(phS*0.2+nS*0.2+pS*0.15+kS*0.15+mS*0.1+omS*0.1+ecS*0.1);
+
+    let badge,bCls,title,desc,cBorder,cBg,cText;
+    if(total>=75){badge='HIGH FERTILITY';bCls='badge-high';title='Excellent Fertility';desc='Your soil has strong nutrient availability and well-balanced conditions. Most crops will thrive with minimal amendment.';cBorder='#3B6D11';cBg='#EAF3DE';cText='#3B6D11'}
+    else if(total>=50){badge='MODERATE FERTILITY';bCls='badge-med';title='Moderate Fertility';desc='Soil conditions are adequate but some nutrients are below optimal. Targeted amendments will improve yield significantly.';cBorder='#BA7517';cBg='#FAEEDA';cText='#BA7517'}
+    else{badge='LOW FERTILITY';bCls='badge-low';title='Low Fertility';desc='Significant deficiencies detected. Soil requires comprehensive treatment before planting high-value crops.';cBorder='#A32D2D';cBg='#FCEBEB';cText='#A32D2D'}
+
+    document.getElementById('scoreNum').textContent=total;
+    document.getElementById('scoreTitle').textContent=title;
+    document.getElementById('scoreDesc').textContent=desc;
+    const fb=document.getElementById('fertilityBadge');
+    fb.textContent=badge; fb.className='fertility-badge '+bCls;
+    const sc=document.getElementById('scoreCircle');
+    sc.style.borderColor=cBorder; sc.style.background=cBg;
+    document.getElementById('scoreNum').style.color=cText;
+    document.getElementById('scoreLbl').style.color=cText;
+
+    const nutrients=[
+      {name:'pH Level',val:phS,display:ph+' pH',cls:phS>=70?'good':phS>=50?'warn':'bad',status:phS>=70?'Optimal range':'Adjustment needed'},
+      {name:'Nitrogen (N)',val:Math.round(nS),display:n+' mg/kg',cls:nS>=70?'good':nS>=40?'warn':'bad',status:nS>=70?'Adequate':'Deficient'},
+      {name:'Phosphorus (P)',val:Math.round(pS),display:p+' mg/kg',cls:pS>=70?'good':pS>=40?'warn':'bad',status:pS>=70?'Good':'Low – add superphosphate'},
+      {name:'Potassium (K)',val:Math.round(kS),display:k+' mg/kg',cls:kS>=70?'good':kS>=40?'warn':'bad',status:kS>=70?'Good':'Low – add potash'},
+      {name:'Moisture',val:Math.round(mS),display:m+'%',cls:mS>=70?'good':mS>=50?'warn':'bad',status:mS>=70?'Good':'Out of optimal range'},
+      {name:'Organic Matter',val:Math.round(omS),display:om+'%',cls:omS>=60?'good':omS>=40?'warn':'bad',status:omS>=60?'Good':'Low – add compost'},
+    ];
+
+    document.getElementById('nutrientGrid').innerHTML=nutrients.map(nt=>`
+      <div class="nutrient-bar-card">
+        <div class="nutrient-top"><span class="nutrient-name">${nt.name}</span><span class="nutrient-val">${nt.display}</span></div>
+        <div class="bar-track"><div class="bar-fill ${nt.cls}" style="width:0%" data-pct="${nt.val}"></div></div>
+        <div class="nutrient-status">${nt.status}</div>
+      </div>`).join('');
+
+    setTimeout(()=>{ document.querySelectorAll('.bar-fill').forEach(el=>el.style.width=el.dataset.pct+'%'); },120);
+
+    const recos=[];
+    if(phS<70) recos.push(ph<6?'Apply agricultural lime to raise pH toward 6.0–7.0.':'Apply sulfur or acidifying fertilizer to lower pH slightly.');
+    if(nS<70) recos.push('Apply nitrogen-rich fertilizer (urea or ammonium nitrate) at 30–50 kg/ha.');
+    if(pS<70) recos.push('Incorporate superphosphate or bone meal to boost phosphorus levels.');
+    if(kS<70) recos.push('Apply potash (muriate of potash) at 20–40 kg/ha before planting.');
+    if(mS<70) recos.push(m<25?'Increase irrigation — soil moisture is critically low.':'Improve drainage to reduce excessive soil moisture.');
+    if(omS<60) recos.push('Add compost or green manure to build organic matter above 3%.');
+    if(recos.length===0) recos.push('Soil is in excellent condition. Maintain current practices and monitor seasonally.');
+
+    document.getElementById('recoList').innerHTML=recos.map((r,i)=>`
+      <li class="reco-item"><div class="reco-dot">${i+1}</div><span>${r}</span></li>`).join('');
+
+    loader.classList.remove('visible');
+    btn.style.opacity='1'; btn.style.cursor='pointer';
+    btn.innerHTML='<span>🔬</span> Analyze Soil Fertility';
+    results.classList.add('visible');
+    results.scrollIntoView({behavior:'smooth',block:'start'});
+  },2000);
+}
+</script>
